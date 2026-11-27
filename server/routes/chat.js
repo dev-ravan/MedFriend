@@ -134,13 +134,13 @@ Medicines: ${medicines.map((m) => `${m.name} ${m.dosage}`).join(", ") || "N/A"}
       { role: "user", content: message },
     ];
 
-    const completion = await groq.chat.completions.create({
-      model: process.env.GROQ_MODEL,
-      messages: groqMessages,
-      max_tokens: 800,
-      top_p: 0.9,
-      temperature: 0.7,
-    });
+  const completion = await groq.chat.completions.create({
+  model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
+  messages: groqMessages,
+  max_tokens: 800,
+  top_p: 0.9,
+  temperature: 0.7,
+});
 
     const reply = completion?.choices?.[0]?.message?.content;
 

@@ -55,7 +55,7 @@ def analyze_report(raw_text: str) -> dict:
         text = raw_text[:8000] if len(raw_text) > 8000 else raw_text
 
         response = client.chat.completions.create(
-    model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
+    model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
     messages=[
         {"role": "system", "content": SYSTEM_PROMPT},
         {
