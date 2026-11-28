@@ -9,7 +9,6 @@ const NAV = [
   { key: "chat", label: "AI Chat", icon: "chat" },
   { key: "reminders", label: "Reminders", icon: "reminder" },
   { key: "scanner", label: "Scanner", icon: "scanner" },
-  { key: "schemes", label: "Schemes", icon: "schemes" },
 ];
 
 export default function Navbar({ page, setPage }) {
@@ -42,7 +41,7 @@ export default function Navbar({ page, setPage }) {
         <div className="logo">
           <span className="logo-icon">{Icons.logo}</span>
           <span className="logo-text">
-            Medi<span>Setu</span>
+            Med<span>Friend</span>
           </span>
         </div>
       </div>

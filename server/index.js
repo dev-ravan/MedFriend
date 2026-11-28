@@ -27,7 +27,6 @@ app.use("/api/auth", authLimiter, require("./routes/auth"));
 app.use("/api/reports", require("./routes/reports"));
 app.use("/api/chat", require("./routes/chat"));
 app.use("/api/reminders", require("./routes/reminders"));
-app.use("/api/schemes", require("./routes/schemes"));
 app.use("/api/scanner", require("./routes/scanner"));
 
 app.get("/api/health", (req, res) =>
@@ -59,4 +58,4 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`MediSetu server running on port ${PORT}`));
+app.listen(PORT, () => console.log(`MedFriend server running on port ${PORT}`));

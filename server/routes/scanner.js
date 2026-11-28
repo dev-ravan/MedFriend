@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const multer = require("multer");
-const OpenAI = require("openai");
+const Groq = require("groq-sdk");
 const fs = require("fs");
 const path = require("path");
 const { protect } = require("../middleware/auth");
@@ -9,11 +9,11 @@ const { protect } = require("../middleware/auth");
 const upload = multer({ dest: "uploads/scanner/" });
 
 let _client = null;
+
 function getClient() {
   if (!_client) {
-    _client = new OpenAI({
-      apiKey: process.env.GROK_API_KEY,
-      baseURL: "https://api.groq.com/openai/v1",
+    _client = new Groq({
+      apiKey: process.env.GROQ_API_KEY,
     });
   }
   return _client;
@@ -22,8 +22,8 @@ function getClient() {
 // ── Language name map for prompt injection ──────────────────────────
 const LANGUAGE_NAMES = {
   en: "English",
-  hi: "Hindi (हिंदी)",
   ta: "Tamil (தமிழ்)",
+  hi: "Hindi (हिंदी)",
   bn: "Bengali (বাংলা)",
   te: "Telugu (తెలుగు)",
   mr: "Marathi (मराठी)",
@@ -94,8 +94,18 @@ function buildPrompt(category, languageCode) {
   return template.replace(/\{LANGUAGE\}/g, languageName);
 }
 
+// ── Strip <think>...</think> reasoning blocks some Groq models emit ──
+function stripThinking(text) {
+  // Handles a closed think block
+  let cleaned = text.replace(/<think>[\s\S]*?<\/think>/gi, "");
+  // Handles a think block that never closed because generation was cut off
+  cleaned = cleaned.replace(/<think>[\s\S]*$/gi, "");
+  return cleaned.trim();
+}
+
 // ── Route ────────────────────────────────────────────────────────────
 router.post("/analyse", protect, upload.single("file"), async (req, res) => {
+  console.log("==== /analyse HIT ====");
   try {
     if (!req.file) {
       return res.status(400).json({ error: "No file uploaded" });
@@ -110,24 +120,51 @@ router.post("/analyse", protect, upload.single("file"), async (req, res) => {
     const mimeType = req.file.mimetype || "image/jpeg";
 
     const completion = await getClient().chat.completions.create({
-      model: "meta-llama/llama-4-scout-17b-16e-instruct",
+      model:
+        process.env.GROQ_VISION_MODEL ||
+        "qwen/qwen3.6-27b",
       messages: [
         {
           role: "user",
           content: [
-            { type: "text", text: prompt },
+            {
+              type: "text",
+              text: prompt,
+            },
             {
               type: "image_url",
-              image_url: { url: `data:${mimeType};base64,${base64Image}` },
+              image_url: {
+                url: `data:${mimeType};base64,${base64Image}`,
+              },
             },
           ],
         },
       ],
-      max_tokens: 1000,
       temperature: 0.1,
+      // Groq's own param name for this; also give the model enough
+      // headroom to finish its internal reasoning AND write the JSON.
+      max_completion_tokens: 4096,
+      // Ask Groq to enforce valid JSON output directly.
+      response_format: { type: "json_object" },
     });
 
-    let content = completion.choices[0].message.content.trim();
+    let content = completion.choices[0].message.content?.trim() || "";
+    const finishReason = completion.choices[0].finish_reason;
+
+    console.log("RAW MODEL OUTPUT:", content);
+    console.log("FINISH REASON:", finishReason);
+
+    if (finishReason === "length") {
+      // Model ran out of tokens before finishing — treat as a hard error
+      // rather than trying to parse a truncated fragment.
+      throw new Error(
+        "Model response was truncated (finish_reason=length). Try increasing max_completion_tokens."
+      );
+    }
+
+    // Some reasoning models still leak <think> blocks into content
+    // even with response_format set — strip them defensively.
+    content = stripThinking(content);
 
     // Strip markdown code fences if any
     content = content.replace(/```json\s*/gi, "");
@@ -144,10 +181,17 @@ router.post("/analyse", protect, upload.single("file"), async (req, res) => {
 
     res.json(result);
   } catch (err) {
-    console.error("Scanner error:", err.message);
-    if (req.file?.path && fs.existsSync(req.file.path))
+    console.error("========== SCANNER ERROR ==========");
+    console.dir(err, { depth: null });
+
+    if (req.file?.path && fs.existsSync(req.file.path)) {
       fs.unlinkSync(req.file.path);
-    res.status(500).json({ error: "Analysis failed. Please try again." });
+    }
+
+    res.status(500).json({
+      error: err.message,
+      details: err.error || err,
+    });
   }
 });
 

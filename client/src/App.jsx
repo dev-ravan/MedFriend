@@ -6,7 +6,6 @@ import Dashboard from "./pages/Dashboard";
 import Reports from "./pages/Reports";
 import Chat from "./pages/Chat";
 import Reminders from "./pages/Reminders";
-import Schemes from "./pages/Schemes";
 import Profile from "./pages/Profile";
 import { LoadingCenter } from "./components/UI";
 import Scanner from "./pages/Scanner";
@@ -20,15 +19,11 @@ const PAGE_META = {
   },
   chat: {
     title: "AI Health Chat",
-    subtitle: "Ask MediBot in Hindi or English",
+    subtitle: "Ask MedBot in Tamil or English",
   },
   reminders: {
     title: "Medicine Reminders",
     subtitle: "Track and manage your daily medicines",
-  },
-  schemes: {
-    title: "Government Schemes",
-    subtitle: "Health schemes available for Indian citizens",
   },
   profile: {
     title: "My Profile",
@@ -90,7 +85,6 @@ function AppInner() {
         {page === "reports" && <Reports />}
         {page === "chat" && <Chat />}
         {page === "reminders" && <Reminders />}
-        {page === "schemes" && <Schemes />}
         {page === "profile" && <Profile />}
         {page === "scanner" && <Scanner />}
       </div>

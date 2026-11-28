@@ -9,8 +9,8 @@ import { Spinner, Icons } from "../components/UI";
 function TnCModal({ onClose, onAccept }) {
   const sections = [
     {
-      title: "1. About MediSetu",
-      body: "MediSetu is an AI-powered unified health surveillance ecosystem that enables users to digitize medical records, receive AI-driven health analysis, discover government health schemes, and set medicine reminders.",
+      title: "1. About MedFriend",
+      body: "MedFriend is an AI-powered unified health surveillance ecosystem that enables users to digitize medical records, receive AI-driven health analysis and set medicine reminders.",
     },
     {
       title: "2. Eligibility",
@@ -22,22 +22,18 @@ function TnCModal({ onClose, onAccept }) {
     },
     {
       title: "4. Data Privacy & Anonymized Data Usage",
-      body: "Your personal health data is stored in encrypted cloud storage. By using MediSetu, you consent to the anonymization and aggregation of your health data for population-level insights, which may be shared with government agencies, R&D institutions, and pharmaceutical companies. No personally identifiable information (PII) will be shared.",
+      body: "Your personal health data is stored in encrypted cloud storage. By using MedFriend, you consent to the anonymization and aggregation of your health data for population-level insights, which may be shared with government agencies, R&D institutions, and pharmaceutical companies. No personally identifiable information (PII) will be shared.",
     },
     {
-      title: "5. Insurance & Government Schemes",
-      body: "Scheme eligibility information is retrieved from public government data sources. Final eligibility determination lies solely with the respective government authority. This does not constitute financial advice.",
-    },
-    {
-      title: "6. Prohibited Conduct",
+      title: "5. Prohibited Conduct",
       body: "You must not upload false or fraudulent medical records, attempt to reverse-engineer the platform, impersonate others, or engage in any activity that violates applicable law.",
     },
     {
-      title: "7. Limitation of Liability",
-      body: "MediSetu Technologies Pvt. Ltd. shall not be liable for medical decisions made based on AI-generated analysis, data loss due to force majeure, or any indirect/consequential damages arising from platform use.",
+      title: "6. Limitation of Liability",
+      body: "MedFriend Technologies Pvt. Ltd. shall not be liable for medical decisions made based on AI-generated analysis, data loss due to force majeure, or any indirect/consequential damages arising from platform use.",
     },
     {
-      title: "8. Governing Law",
+      title: "7. Governing Law",
       body: "These Terms are governed by the laws of India. Any disputes shall be subject to the exclusive jurisdiction of competent courts in New Delhi, India.",
     },
   ];
@@ -51,7 +47,7 @@ function TnCModal({ onClose, onAccept }) {
             <div
               style={{ fontSize: 17, fontWeight: 700, color: "var(--text)" }}
             >
-              Medi<span style={{ color: "var(--accent)" }}>Setu</span> — Terms &
+              Medi<span style={{ color: "var(--accent)" }}>Friend</span> — Terms &
               Conditions
             </div>
             <div style={{ fontSize: 12, color: "var(--text3)", marginTop: 2 }}>
@@ -66,7 +62,7 @@ function TnCModal({ onClose, onAccept }) {
         {/* Scrollable body */}
         <div style={styles.modalBody}>
           <div style={styles.notice}>
-            📋 Please read these terms carefully before creating your MediSetu
+            📋 Please read these terms carefully before creating your MedFriend
             account.
           </div>
 
@@ -225,7 +221,7 @@ function LogoBrand() {
         </svg>
       </div>
       <div style={{ fontSize: 22, fontWeight: 700, letterSpacing: "-.5px" }}>
-        Medi<span style={{ color: "var(--accent)" }}>Setu</span>
+        Med<span style={{ color: "var(--accent)" }}>Friend</span>
       </div>
       <div style={{ fontSize: 12.5, color: "var(--text3)", marginTop: 3 }}>
         Your personal health companion
@@ -241,7 +237,6 @@ function AuthHero() {
   const features = [
     "AI report analysis in your language",
     "Medicine reminders via email",
-    "Government health schemes",
     "Secure cloud storage",
   ];
 
@@ -270,7 +265,7 @@ function AuthHero() {
           }}
         >
           Upload medical reports, get AI-powered analysis in Hindi or English,
-          set medicine reminders, and discover government health schemes — all
+          set medicine reminders — all
           in one place.
         </div>
         {features.map((f, i) => (
@@ -459,7 +454,7 @@ export function Login({ goRegister }) {
           <div
             style={{ fontSize: 13, color: "var(--text3)", marginBottom: 24 }}
           >
-            Sign in to your MediSetu account
+            Sign in to your MedFriend account
           </div>
 
           <div className="form-group">
@@ -858,7 +853,7 @@ export function Register({ goLogin }) {
                     userSelect: "none",
                   }}
                 >
-                  I have read and agree to MediSetu's{" "}
+                  I have read and agree to MedFriend's{" "}
                   <span
                     style={{
                       color: "var(--accent)",

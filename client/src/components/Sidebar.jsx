@@ -8,7 +8,6 @@ const NAV = [
   { key: "chat", label: "AI Health Chat", icon: "chat" },
   { key: "reminders", label: "Medicine Reminders", icon: "reminder" },
   { key: "scanner", label: "Scan & Understand", icon: "scanner" },
-  { key: "schemes", label: "Govt Schemes", icon: "schemes" },
   { key: "profile", label: "My Profile", icon: "profile" },
 ];
 
@@ -26,7 +25,7 @@ export default function Sidebar({ page, setPage }) {
         <div className="logo-mark">
           <div className="logo-icon">{Icons.logo}</div>
           <span className="logo-text">
-            Medi<span>Setu</span>
+            Med<span>Friend</span>
           </span>
         </div>
       </div>
